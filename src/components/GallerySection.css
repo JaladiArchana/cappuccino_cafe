@@ -1,0 +1,165 @@
+.gallery {
+  padding-block: var(--section-space);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.gallery__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.gallery__title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  color: var(--color-chocolate);
+}
+
+.gallery__subtitle {
+  max-width: 44ch;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.gallery__mosaic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.gallery-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.gallery-card__frame {
+  overflow: hidden;
+  background-color: var(--color-cream-muted);
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-card__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-editorial);
+}
+
+.gallery-card:hover .gallery-card__frame img {
+  transform: scale(1.035);
+}
+
+.gallery-card__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.gallery-card__cat {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tan-dark);
+}
+
+.gallery-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-chocolate);
+}
+
+@media (min-width: 640px) {
+  .gallery__mosaic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-card--wide {
+    grid-column: span 2;
+  }
+
+  .gallery-card--wide .gallery-card__frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .gallery__mosaic {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: dense;
+    gap: 1.5rem;
+  }
+
+  /* Item 1: Cappuccino (Tall Left Anchor) */
+  .gallery-card:nth-child(1) {
+    grid-column: span 5;
+    grid-row: span 2;
+  }
+  .gallery-card:nth-child(1) .gallery-card__frame {
+    height: 100%;
+    min-height: 460px;
+    aspect-ratio: auto;
+  }
+
+  /* Item 2: Iced Coffee */
+  .gallery-card:nth-child(2) {
+    grid-column: span 3;
+  }
+  .gallery-card:nth-child(2) .gallery-card__frame {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  /* Item 3: Matcha */
+  .gallery-card:nth-child(3) {
+    grid-column: span 4;
+  }
+  .gallery-card:nth-child(3) .gallery-card__frame {
+    aspect-ratio: 4 / 3.2;
+  }
+
+  /* Item 4: French Toast (Wide Middle-Right) */
+  .gallery-card:nth-child(4) {
+    grid-column: span 7;
+  }
+  .gallery-card:nth-child(4) .gallery-card__frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Item 5: Desserts */
+  .gallery-card:nth-child(5) {
+    grid-column: span 4;
+  }
+  .gallery-card:nth-child(5) .gallery-card__frame {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  /* Item 6: Cafe Interior (Wide Bottom-Center) */
+  .gallery-card:nth-child(6) {
+    grid-column: span 5;
+  }
+  .gallery-card:nth-child(6) .gallery-card__frame {
+    aspect-ratio: 4 / 2.7;
+  }
+
+  /* Item 7: Food & Snacks */
+  .gallery-card:nth-child(7) {
+    grid-column: span 3;
+  }
+  .gallery-card:nth-child(7) .gallery-card__frame {
+    aspect-ratio: 1 / 1.1;
+  }
+}

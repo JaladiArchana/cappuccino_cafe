@@ -1,0 +1,162 @@
+.contact {
+  padding-block: var(--section-space);
+  background-color: var(--bg-primary);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.contact__title {
+  font-size: clamp(2.15rem, 3.9vw, 3.2rem);
+  color: var(--color-chocolate);
+}
+
+.contact__lead {
+  max-width: 48ch;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+}
+
+.contact__info-list {
+  width: 100%;
+  margin: 0.5rem 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.contact__info-item {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.contact__info-item dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-tan-dark);
+}
+
+.contact__info-item dd {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-chocolate);
+  line-height: 1.6;
+}
+
+.contact__phone-link {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--color-espresso);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+}
+
+.contact__phone-link:hover {
+  color: var(--color-tan-dark);
+  border-color: var(--color-tan-dark);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.5rem;
+}
+
+/* Location Card */
+.contact__location-card {
+  background-color: var(--color-chocolate);
+  color: var(--color-cream);
+  border: 1px solid var(--color-espresso);
+}
+
+.contact__location-photo {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.contact__location-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact__location-body {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact__location-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tan);
+}
+
+.contact__location-name {
+  font-size: 1.8rem;
+  color: var(--color-cream);
+}
+
+.contact__location-addr {
+  color: var(--text-on-dark-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contact__location-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-on-dark);
+}
+
+.contact__location-services span {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border-on-dark);
+  color: var(--color-cream);
+}
+
+@media (min-width: 960px) {
+  .contact__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact__info-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

@@ -1,0 +1,209 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(245, 239, 229, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar--scrolled {
+  background-color: rgba(245, 239, 229, 0.98);
+  box-shadow: 0 8px 28px rgba(33, 23, 19, 0.06);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 78px;
+}
+
+.navbar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex-shrink: 0;
+}
+
+.navbar__wordmark {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-chocolate);
+}
+
+.navbar__location {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-tan-dark);
+}
+
+.navbar__nav {
+  display: none;
+}
+
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.navbar__link {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  padding-block: 0.35rem;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-espresso);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.navbar__link:hover {
+  color: var(--color-chocolate);
+}
+
+.navbar__link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__cta {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.76rem;
+  min-height: 40px;
+}
+
+.navbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-chocolate);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+}
+
+/* Mobile Navigation Overlay */
+.mobile-drawer {
+  position: fixed;
+  inset: 78px 0 0 0;
+  height: calc(100dvh - 78px);
+  background-color: var(--color-chocolate);
+  color: var(--color-cream);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.28s ease, transform 0.3s var(--ease-editorial), visibility 0.28s ease;
+  overflow-y: auto;
+  z-index: 99;
+}
+
+.mobile-drawer--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-drawer__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding-block: 2.25rem 2.5rem;
+  gap: 2.5rem;
+}
+
+.mobile-drawer__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-tan);
+}
+
+.mobile-drawer__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-on-dark);
+}
+
+.mobile-drawer__link {
+  display: block;
+  padding-block: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--color-cream);
+  border-bottom: 1px solid var(--border-on-dark);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobile-drawer__link:hover {
+  color: var(--color-tan);
+  padding-left: 0.5rem;
+}
+
+.mobile-drawer__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-drawer__cta {
+  width: 100%;
+}
+
+.mobile-drawer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 1024px) {
+  .navbar__nav {
+    display: block;
+  }
+
+  .navbar__toggle,
+  .mobile-drawer {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__cta {
+    display: none;
+  }
+}

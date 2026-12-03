@@ -1,0 +1,40 @@
+:root {
+  /* Brand Color Palette */
+  --color-espresso: #30221D;
+  --color-cream: #F5EFE5;
+  --color-cream-soft: #FAF6F0;
+  --color-cream-muted: #EBE2D3;
+  --color-tan: #B58B68;
+  --color-tan-dark: #966D4B;
+  --color-sage: #92977C;
+  --color-sage-deep: #6D7358;
+  --color-chocolate: #211713;
+
+  /* Semantic Tokens */
+  --bg-primary: var(--color-cream);
+  --bg-secondary: var(--color-cream-soft);
+  --bg-dark: var(--color-chocolate);
+  --bg-espresso: var(--color-espresso);
+  --text-primary: var(--color-chocolate);
+  --text-secondary: rgba(48, 34, 29, 0.78);
+  --text-muted: rgba(48, 34, 29, 0.56);
+  --text-on-dark: var(--color-cream);
+  --text-on-dark-muted: rgba(245, 239, 229, 0.74);
+
+  --border-hairline: rgba(48, 34, 29, 0.14);
+  --border-strong: rgba(48, 34, 29, 0.28);
+  --border-on-dark: rgba(245, 239, 229, 0.18);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

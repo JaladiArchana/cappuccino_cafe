@@ -1,0 +1,126 @@
+.reviews {
+  padding-block: var(--section-space);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.reviews__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.reviews__title {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  color: var(--color-chocolate);
+}
+
+.reviews__score-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem 1.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  width: 100%;
+}
+
+.reviews__score-number {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.reviews__score-big {
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  line-height: 1;
+  color: var(--color-chocolate);
+}
+
+.reviews__score-denom {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.reviews__score-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.reviews__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-tan-dark);
+}
+
+.star--partial {
+  opacity: 0.55;
+}
+
+.reviews__count {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.reviews__honest-note {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  max-width: 50ch;
+}
+
+.reviews__themes {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-strong);
+}
+
+.review-theme {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.review-theme__index {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-tan-dark);
+}
+
+.review-theme__title {
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+  margin-bottom: 0.35rem;
+}
+
+.review-theme__desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 960px) {
+  .reviews__grid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
